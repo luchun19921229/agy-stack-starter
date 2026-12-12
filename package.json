@@ -1,0 +1,16 @@
+{
+  "name": "agy-stack-starter",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agy-stack-doctor": "./bin/agy-stack-doctor.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/doctor.test.mjs",
+    "doctor": "node bin/agy-stack-doctor.mjs"
+  }
+}

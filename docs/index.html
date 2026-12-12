@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用 agy-stack-doctor 检查本机开发工具，了解 Antigravity 插件和本地多 Agent 部署服务。">
+<title>agy-stack-doctor · 本地 Agent 环境体检</title>
+<style>
+:root{color-scheme:light;--ink:#18352d;--line:#cbd8ce;--accent:#17684c}
+*{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:var(--ink);font:16px/1.65 "DM Sans","PingFang SC",system-ui,sans-serif}
+main,header,footer{max-width:1100px;margin:auto;padding-inline:clamp(18px,5vw,58px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+header strong,code,pre,small{font-family:"IBM Plex Mono",ui-monospace,monospace}a{color:var(--accent);text-underline-offset:4px}nav{display:flex;gap:1.2em}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding:clamp(42px,7vw,86px) 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,68px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 20px}
+h2{font-size:clamp(23px,3vw,32px);margin-bottom:18px}h3{font-size:21px}p{max-width:45ch}
+.terminal{min-width:0;border-radius:14px;background:#13332b;color:#e9f5ed;box-shadow:0 12px 28px #163b2514}
+.terminal figcaption{border-bottom:1px solid #527265;color:#b2d6bf;padding:12px 19px;font-size:13px}
+figure{margin:0}pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:14px}.prompt{color:#acf291}
+section{margin-bottom:44px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,.scroll{border:1px solid var(--line);background:#fffef9;border-radius:12px}article{padding:22px}article p{margin:9px 0}small{color:#476153}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:13px 16px;border-bottom:1px solid var(--line)}thead{background:#e5ece5}tbody tr:last-child>*{border:0}
+td:nth-child(2){font-weight:700;white-space:nowrap}.button{display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:4px 12px;white-space:nowrap;text-decoration:none}.button:hover,.button:focus-visible{color:white;background:var(--accent)}footer{border-top:1px solid var(--line);border-bottom:0;font-size:13px}
+@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{gap:22px}header{align-items:start;gap:10px;flex-wrap:wrap}table{min-width:610px}nav{font-size:14px}section{margin-bottom:32px}}
+</style>
+</head>
+<body>
+<header><strong>agy-stack-starter</strong><nav aria-label="页内导航"><a href="#ecosystem">插件生态</a><a href="#services">部署服务</a></nav></header>
+<main>
+<div class="hero"><div><small>agy-stack-doctor / v0.1.0</small><h1>本地 Agent<br>环境体检</h1><p>在项目目录运行一条命令，查看工具就绪情况、健康分和下一步建议。需要 Node.js 20+，无需安装依赖。</p></div>
+<figure class="terminal"><figcaption>终端演示 · 节选</figcaption><pre><code><span class="prompt">$</span> npm run doctor
+
+本地 Agent 环境体检 · 89/100
+[通过] git  PATH 中可用
+[待检查] gh  PATH 中未找到可执行文件
+[通过] config  ~/.gemini/config · 目录可访问</code></pre></figure></div>
+<section id="ecosystem"><h2>Antigravity 插件生态</h2><div class="grid">
+<article><small>INK-Q · MIT</small><h3><a href="https://github.com/INK-Q/agy-fast">agy-fast ↗</a></h3><p>为 Antigravity 的 CLI、桌面和 IDE 工作流提供 MCP 加速，减少重复交互与传输。</p></article>
+<article><small>WhiteBr1ck · MIT</small><h3><a href="https://github.com/WhiteBr1ck/agy-powertools">agy-powertools ↗</a></h3><p>增强原生界面，提供上下文与缓存监控、会话分支和本地用量面板。</p></article></div></section>
+<section id="services"><h2 id="plans">AI 一人公司 / 本地多 Agent 中枢部署服务</h2><div class="scroll" role="region" aria-labelledby="plans" tabindex="0"><table><thead><tr><th>方案</th><th>价格</th><th>交付方式</th><th>项目咨询</th></tr></thead><tbody>
+<tr><th scope="row">开源体检版</th><td>¥0</td><td>本地运行体检，查看环境建议</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">反馈问题</a></td></tr>
+<tr><th scope="row">纯自助一键安装包</th><td>¥199</td><td>按说明自行安装与部署</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">咨询安装包</a></td></tr>
+<tr><th scope="row">1v1 远程定制搭建</th><td>¥699+</td><td>按设备和工作流约定搭建范围</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">咨询搭建</a></td></tr>
+</tbody></table></div></section></main>
+<footer><span>© 2026 luchun19921229</span><span>MIT License</span></footer>
+</body></html>
