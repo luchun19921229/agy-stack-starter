@@ -1,0 +1,39 @@
+name: "📦 ¥199 纯自助一键安装包咨询 / 获取"
+description: 获取 AI 一人公司 · 本地多 Agent 中枢纯自助一键安装包（零 1v1 售后负担）
+title: "[¥199 自助包] 获取多 Agent 中枢一键安装包"
+labels: ["self-serve-199"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢关注 **AI 一人公司 · 本地多 Agent 中枢（¥199 纯自助一键安装包）**。
+        为确保该版本适合你的本机环境，请先在终端执行零安装体检命令并粘贴结果：
+        ```sh
+        npx github:luchun19921229/agy-stack-starter --markdown
+        ```
+  - type: textarea
+    id: doctor_report
+    attributes:
+      label: 本机五维体检报告（--markdown 输出）
+      description: 报告已自动将家目录脱敏为 ~，不会泄露密钥或用户名。
+      placeholder: 请在此粘贴 `npx github:luchun19921229/agy-stack-starter --markdown` 的输出...
+    validations:
+      required: true
+  - type: dropdown
+    id: os_type
+    attributes:
+      label: 操作系统环境
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux / WSL2
+        - Windows
+    validations:
+      required: true
+  - type: checkboxes
+    id: ack_self_serve
+    attributes:
+      label: 交付与售后边界确认
+      options:
+        - label: 我已知晓 ¥199 为纯自助一键安装包（含安装脚本、角色路由中枢、跨模型防自审门禁与自检脚本），不包含 1v1 远程人工售后调试。
+          required: true

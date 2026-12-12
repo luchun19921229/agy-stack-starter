@@ -1,0 +1,31 @@
+name: "🛠️ ¥699+ 1v1 远程定制搭建预约"
+description: 预约本地多 Agent 协同、定时巡检与通知控台 1v1 远程定制交付
+title: "[¥699+ 定制搭建] 本地多 Agent 中枢远程部署需求"
+labels: ["custom-setup-699"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先在终端运行以下零安装命令，方便快速评估你的设备与现有 CLI 状态：
+        ```sh
+        npx github:luchun19921229/agy-stack-starter --markdown
+        ```
+  - type: textarea
+    id: doctor_report
+    attributes:
+      label: 本机五维体检报告（--markdown 输出）
+      placeholder: 请粘贴 `--markdown` 体检结果...
+    validations:
+      required: true
+  - type: textarea
+    id: workflow_goal
+    attributes:
+      label: 期望搭建的核心工作流与目标
+      description: 例如：代码研发 + 跨模型互审、GitHub 定时巡检、Notion 记忆中枢同步、手机飞书/iMessage 远程通知等。
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: 方便沟通的联系备注（可选，勿留敏感密码）
+      placeholder: 例如：GitHub ID / 时区与方便远程的时段

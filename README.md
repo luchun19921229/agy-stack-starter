@@ -1,66 +1,68 @@
-# agy-stack-starter
+# agy-stack-starter (v1.0.0)
 
-为本地多 Agent 工作台提供中文环境体检。需要 Node.js 20 或更高版本，使用原生 ESM，零第三方依赖。体检离线运行，只查询文件元数据与访问权限，配置目录统一显示为 `~/.gemini/config`。
+> **Antigravity 一人公司 · 五维本地多 Agent 开发环境只读体检 CLI 与提效启动包**
 
-## 快速开始
+在线交互式落地页（含省时 ROI 计算器与就绪度自检表）：**[https://luchun19921229.github.io/agy-stack-starter/](https://luchun19921229.github.io/agy-stack-starter/)**
 
-在项目根目录运行，无需安装依赖。
+原生 Node.js ≥ 20 ESM 构建，**零第三方依赖**，纯只读检测，不修改任何项目代码或全局配置，所有本机家目录路径自动脱敏为 `~`。
+
+---
+
+## 一行命令零安装体检
+
+无需克隆仓库，直接通过 `npx` 运行：
+
+```sh
+# 1. 输出中文终端五维体检报告
+npx github:luchun19921229/agy-stack-starter
+
+# 2. 生成可直接粘贴到 GitHub Issue 的脱敏 Markdown 诊断卡
+npx github:luchun19921229/agy-stack-starter --markdown
+
+# 3. 输出结构化 JSON（供自动化巡检脚本调用）
+npx github:luchun19921229/agy-stack-starter --json
+```
+
+若已克隆本仓库到本地：
 
 ```sh
 npm run doctor
+npm run doctor:md
+npm run doctor:json
 npm test
 ```
 
-包提供 `agy-stack-doctor` 命令。在仓库内可通过以下命令调用本地入口：
+---
 
-```sh
-npm exec --offline -- agy-stack-doctor
-```
+## 五维深度检查矩阵
 
-## JSON 输出
+1. **基础运行时与 GitHub 鉴权**：检查 Node.js ≥ 20、`git`、`gh` 可执行文件及 `gh auth status` 登录就绪态（仅核验退出码，绝不读取或回显任何 Token）。
+2. **多 Agent CLI 舰队覆盖**：扫描 PATH 中的 `codex`、`copilot`、`claude`、`gemini`、`hermes`、`opencode`、`aider`。
+3. **跨模型防自审就绪度**：检验本机是否至少拥有 `>= 2` 个独立模型引擎，避免“写代码的模型自己审自己”。
+4. **本地零成本推理端口探测**：350ms 极速 TCP 只读探测 `127.0.0.1:11434`（Ollama）、`127.0.0.1:1234`（LM Studio）、`127.0.0.1:19002`（oMLX）。
+5. **Antigravity 中枢与重复 Skill 冲突审计**：统计 `~/.gemini/config` 下的插件与自动化（sidecars）数量，并交叉比对 `~/.gemini/config/skills` 与 `~/.agents/skills` 是否存在**同名重复 Skill 冲突**（防止上下文膨胀与规则打架）。
 
-```sh
-node bin/agy-stack-doctor.mjs --json
-# 通过 npm 获取纯 JSON
-npm run --silent doctor -- --json
-```
+---
 
-例如，读取分数与配置目录状态：
+## 致谢与推荐 · Antigravity 热门 MIT 开源生态
 
-```sh
-node bin/agy-stack-doctor.mjs --json | node --input-type=module -e 'import { text } from "node:stream/consumers"; const r = JSON.parse(await text(process.stdin)); console.log(JSON.stringify({score:r.score, config:r.checks.at(-1)}, null, 2))'
-```
+本项目特此致谢并推荐以下两个优秀的 MIT 协议上游开源项目（均由原作者独立维护）：
 
-示例结果：
+- **[INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)**（MIT）：面向 Google Antigravity（CLI / Desktop / IDE）的非侵入式 MCP 加速插件，显著降低交互轮次与 Token 消耗。
+- **[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)**（MIT）：Antigravity 2.0 原生界面增强插件，提供界面汉化、类 Codex 紧凑排版、上下文监控与本地用量面板。
 
-```json
-{
-  "score": 67,
-  "config": { "id": "config", "ok": true, "detail": "~/.gemini/config · 目录可访问" }
-}
-```
-
-完整报告含 `score`、`checks`、`suggestions` 和 `credits`。九项检查等权计分，通过项数除以九、乘以 100 后四舍五入。Node.js 检查主版本，Git、gh、codex、copilot、claude、gemini 和 ollama 检查 PATH 中的可执行文件，最后检查 Gemini 配置目录。分数表示工具覆盖率，按需选装 Agent 即可。工具的登录状态和模型服务连通性不在评分范围内。体检完成返回 0，运行错误返回 1，参数错误返回 2。
-
-## Antigravity 开源生态致谢
-
-- 感谢 INK-Q 提供 MCP 加速插件，面向 Antigravity 的 CLI、桌面与 IDE 工作流。[INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)
-- 感谢 WhiteBr1ck 提供原生界面增强、上下文监控与本地用量面板。[WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)
-
-两个项目均采用 MIT 协议，由原作者独立维护。
+---
 
 ## AI 一人公司 / 本地多 Agent 中枢部署服务
 
-| 方案 | 价格 | 内容 |
-| --- | --- | --- |
-| 开源体检版 | ¥0 | 自行运行 CLI，获取环境报告与提效建议 |
-| 纯自助一键安装包 | ¥199 | 获取安装包，按说明自助部署 |
-| 1v1 远程定制搭建 | ¥699+ | 按本机环境和工作流约定搭建范围与报价 |
+| 服务层级 | 定价 | 交付内容 | 售后边界与入口 |
+| :--- | :---: | :--- | :--- |
+| **开源五维体检版** | **¥0** | MIT 开源 CLI、零安装 `npx` 体检、`--markdown` / `--json` 导出 | 社区开源共享 |
+| **纯自助一键安装包** | **¥199** | 多 Agent 角色路由中枢（CEO/CTO/Reviewer/Copywriter 自动降级链）、跨模型防自审门禁、一键安装与自检脚本 | **纯自助交付，零 1v1 售后负担** → [提交体检卡获取](https://github.com/luchun19921229/agy-stack-starter/issues/new?template=purchase-self-serve.yml) |
+| **1v1 远程定制搭建** | **¥699+** | 按本机环境 1v1 远程调通多 Agent 协同、Notion 记忆中枢、定时自动化与手机通知控台 | 按定制范围报价 → [预约定制评估](https://github.com/luchun19921229/agy-stack-starter/issues/new?template=custom-setup.yml) |
 
-安装包及远程搭建通过项目 Issue 咨询，公开仓库提供免费体检工具。[咨询部署服务](https://github.com/luchun19921229/agy-stack-starter/issues/new)
+---
 
-## 静态页面与协议
+## 开源许可
 
-直接打开 `docs/index.html` 即可预览。在 GitHub Pages 设置中选择从分支的 `/docs` 目录发布即可上线。
-
-Copyright © 2026 luchun19921229。本项目使用 [MIT License](LICENSE)。
+Copyright © 2026 luchun19921229。本项目采用 [MIT License](LICENSE) 开源发布。

@@ -1,16 +1,20 @@
 {
   "name": "agy-stack-starter",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Antigravity 一人公司 · 五维多 Agent 开发环境只读体检 CLI 与提效启动包",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "bin": {
+    "agy-stack-starter": "./bin/agy-stack-doctor.mjs",
     "agy-stack-doctor": "./bin/agy-stack-doctor.mjs"
   },
   "scripts": {
     "test": "node --test tests/doctor.test.mjs",
-    "doctor": "node bin/agy-stack-doctor.mjs"
+    "doctor": "node bin/agy-stack-doctor.mjs",
+    "doctor:json": "node bin/agy-stack-doctor.mjs --json",
+    "doctor:md": "node bin/agy-stack-doctor.mjs --markdown"
   }
 }

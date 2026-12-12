@@ -1,45 +1,367 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="用 agy-stack-doctor 检查本机开发工具，了解 Antigravity 插件和本地多 Agent 部署服务。">
-<title>agy-stack-doctor · 本地 Agent 环境体检</title>
-<style>
-:root{color-scheme:light;--ink:#18352d;--line:#cbd8ce;--accent:#17684c}
-*{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:var(--ink);font:16px/1.65 "DM Sans","PingFang SC",system-ui,sans-serif}
-main,header,footer{max-width:1100px;margin:auto;padding-inline:clamp(18px,5vw,58px)}
-header,footer{display:flex;justify-content:space-between;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
-header strong,code,pre,small{font-family:"IBM Plex Mono",ui-monospace,monospace}a{color:var(--accent);text-underline-offset:4px}nav{display:flex;gap:1.2em}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding:clamp(42px,7vw,86px) 0}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,68px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 20px}
-h2{font-size:clamp(23px,3vw,32px);margin-bottom:18px}h3{font-size:21px}p{max-width:45ch}
-.terminal{min-width:0;border-radius:14px;background:#13332b;color:#e9f5ed;box-shadow:0 12px 28px #163b2514}
-.terminal figcaption{border-bottom:1px solid #527265;color:#b2d6bf;padding:12px 19px;font-size:13px}
-figure{margin:0}pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:14px}.prompt{color:#acf291}
-section{margin-bottom:44px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,.scroll{border:1px solid var(--line);background:#fffef9;border-radius:12px}article{padding:22px}article p{margin:9px 0}small{color:#476153}
-.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:13px 16px;border-bottom:1px solid var(--line)}thead{background:#e5ece5}tbody tr:last-child>*{border:0}
-td:nth-child(2){font-weight:700;white-space:nowrap}.button{display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:4px 12px;white-space:nowrap;text-decoration:none}.button:hover,.button:focus-visible{color:white;background:var(--accent)}footer{border-top:1px solid var(--line);border-bottom:0;font-size:13px}
-@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{gap:22px}header{align-items:start;gap:10px;flex-wrap:wrap}table{min-width:610px}nav{font-size:14px}section{margin-bottom:32px}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="零安装 npx 一键执行 Antigravity 五维多 Agent 开发环境只读体检，检测跨模型互审能力、本地推理端口与重复 Skill 冲突。" />
+  <title>agy-stack-starter v1.0 · Antigravity 一人公司多 Agent 体检与启动中枢</title>
+  <style>
+    :root {
+      --bg: #07110e;
+      --bg-soft: #0d1d18;
+      --card: #10241e;
+      --border: #1d3b31;
+      --ink: #ecf7f1;
+      --muted: #97b5a6;
+      --accent: #22c55e;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #113026 0%, var(--bg) 55%);
+      color: var(--ink);
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    a { color: #5eead4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #14382c; color: #86efac; border: 1px solid #235c47; }
+    nav { display: flex; gap: 18px; font-size: 14px; }
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px;
+      padding: 54px 0 42px; align-items: center;
+    }
+    h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.12; margin: 12px 0 16px; letter-spacing: -0.03em; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; max-width: 52ch; }
+    .cmd-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #040a08; border: 1px solid #285444; border-radius: 12px; padding: 12px 14px;
+      max-width: 540px;
+    }
+    .cmd-box code { color: #86efac; font-size: 13.5px; overflow-x: auto; white-space: nowrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #04130b; font-weight: 700; font-size: 13.5px;
+      border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; text-decoration: none;
+      white-space: nowrap; transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .btn-outline {
+      background: transparent; color: var(--ink); border: 1px solid #2f5e4d;
+    }
+    .btn-outline:hover { background: #163329; }
+    .terminal-card {
+      background: #060e0b; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .tabs {
+      display: flex; gap: 6px; padding: 10px 12px; background: #0b1914; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 7px; padding: 5px 11px; font-size: 12.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: #16362b; color: #86efac; border-color: #275947; font-weight: 600; }
+    .terminal-body { padding: 16px 18px; margin: 0; font-size: 12.5px; line-height: 1.7; color: #d1fae5; overflow-x: auto; min-height: 250px; white-space: pre-wrap; }
+    section { padding: 30px 0; }
+    h2 { font-size: 24px; margin: 0 0 8px; }
+    .sec-desc { color: var(--muted); margin: 0 0 20px; font-size: 14.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25); }
+    .card h3 { margin: 6px 0 10px; font-size: 19px; }
+    .price { font-size: 32px; font-weight: 800; color: #fff; margin: 6px 0 12px; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 400; }
+    ul.clean { list-style: none; padding: 0; margin: 0 0 18px; }
+    ul.clean li { padding: 5px 0; font-size: 14px; color: #d5ebe0; }
+    ul.clean li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .slider-row { margin-bottom: 16px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .roi-result {
+      background: #081511; border: 1px solid #23493c; border-radius: 10px; padding: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;
+    }
+    .roi-num { font-size: 24px; font-weight: 800; color: var(--gold); }
+    .quiz-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; cursor: pointer; }
+    .quiz-item input { accent-color: var(--accent); width: 16px; height: 16px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 36px; margin-top: 24px;
+      display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; flex-wrap: wrap; gap: 10px;
+    }
+    @media (max-width: 860px) {
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 24px; }
+    }
+  </style>
 </head>
 <body>
-<header><strong>agy-stack-starter</strong><nav aria-label="页内导航"><a href="#ecosystem">插件生态</a><a href="#services">部署服务</a></nav></header>
-<main>
-<div class="hero"><div><small>agy-stack-doctor / v0.1.0</small><h1>本地 Agent<br>环境体检</h1><p>在项目目录运行一条命令，查看工具就绪情况、健康分和下一步建议。需要 Node.js 20+，无需安装依赖。</p></div>
-<figure class="terminal"><figcaption>终端演示 · 节选</figcaption><pre><code><span class="prompt">$</span> npm run doctor
+<div class="container">
+  <header>
+    <div class="brand">
+      <span>agy-stack-starter</span>
+      <span class="badge">v1.0.0 · MIT 零依赖</span>
+    </div>
+    <nav aria-label="主导航">
+      <a href="#tools">在线自测 &amp; ROI</a>
+      <a href="#ecosystem">MIT 插件生态</a>
+      <a href="#pricing">一键安装包与服务</a>
+      <a href="https://github.com/luchun19921229/agy-stack-starter" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
 
-本地 Agent 环境体检 · 89/100
-[通过] git  PATH 中可用
-[待检查] gh  PATH 中未找到可执行文件
-[通过] config  ~/.gemini/config · 目录可访问</code></pre></figure></div>
-<section id="ecosystem"><h2>Antigravity 插件生态</h2><div class="grid">
-<article><small>INK-Q · MIT</small><h3><a href="https://github.com/INK-Q/agy-fast">agy-fast ↗</a></h3><p>为 Antigravity 的 CLI、桌面和 IDE 工作流提供 MCP 加速，减少重复交互与传输。</p></article>
-<article><small>WhiteBr1ck · MIT</small><h3><a href="https://github.com/WhiteBr1ck/agy-powertools">agy-powertools ↗</a></h3><p>增强原生界面，提供上下文与缓存监控、会话分支和本地用量面板。</p></article></div></section>
-<section id="services"><h2 id="plans">AI 一人公司 / 本地多 Agent 中枢部署服务</h2><div class="scroll" role="region" aria-labelledby="plans" tabindex="0"><table><thead><tr><th>方案</th><th>价格</th><th>交付方式</th><th>项目咨询</th></tr></thead><tbody>
-<tr><th scope="row">开源体检版</th><td>¥0</td><td>本地运行体检，查看环境建议</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">反馈问题</a></td></tr>
-<tr><th scope="row">纯自助一键安装包</th><td>¥199</td><td>按说明自行安装与部署</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">咨询安装包</a></td></tr>
-<tr><th scope="row">1v1 远程定制搭建</th><td>¥699+</td><td>按设备和工作流约定搭建范围</td><td><a class="button" href="https://github.com/luchun19921229/agy-stack-starter/issues/new">咨询搭建</a></td></tr>
-</tbody></table></div></section></main>
-<footer><span>© 2026 luchun19921229</span><span>MIT License</span></footer>
-</body></html>
+  <section class="hero">
+    <div>
+      <span class="badge">零安装 · 纯只读 · 家目录自动 ~ 脱敏</span>
+      <h1>五维体检你的<br />多 Agent 一人公司环境</h1>
+      <p class="lead">
+        一行 <code>npx</code> 命令离线检查 Node/gh 鉴权、多 Agent 跨模型互审就绪度、本地零成本推理端口（Ollama/LM Studio/oMLX）及重复 Skill 冲突，不改任何项目文件。
+      </p>
+      <div class="cmd-box">
+        <code id="npx-cmd">npx github:luchun19921229/agy-stack-starter</code>
+        <button class="btn" id="copy-btn" type="button">复制命令</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">
+        需要粘贴到 Issue 排障？运行 <code>npx github:luchun19921229/agy-stack-starter --markdown</code>
+      </p>
+    </div>
+
+    <div class="terminal-card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="cli">5 维深度体检</button>
+        <button class="tab-btn" type="button" data-tab="md">--markdown 诊断卡</button>
+        <button class="tab-btn" type="button" data-tab="json">--json 遥测输出</button>
+      </div>
+      <pre class="terminal-body" id="term-view"></pre>
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2>效率测算与五维在线自检</h2>
+    <p class="sec-desc">无需盲目堆砌插件——先算清跨模型角色路由与 MCP 加速能省多少返工时间，再对照补齐缺口。</p>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <span class="badge">ROI 估算器</span>
+          <h3>多 Agent 协同 &amp; 加速省时测算</h3>
+          <div class="slider-row">
+            <label><span>每日 AI 辅助编程时长</span><strong id="hours-val">4 小时/天</strong></label>
+            <input type="range" id="hours-slider" min="1" max="12" value="4" />
+          </div>
+          <div class="slider-row">
+            <label><span>本机已接入独立 Agent CLI 数</span><strong id="agents-val">3 个引擎</strong></label>
+            <input type="range" id="agents-slider" min="1" max="6" value="3" />
+          </div>
+        </div>
+        <div class="roi-result">
+          <div>
+            <div style="font-size:12px;color:var(--muted);">预计每月减少无效对话轮次</div>
+            <div class="roi-num" id="roi-turns">~31%</div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);">预计每月节省配置/返工工时</div>
+            <div class="roi-num" id="roi-hours">19 小时</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">浏览器快速自评</span>
+          <h3>一人公司多 Agent 就绪度自检表</h3>
+          <label class="quiz-item"><input type="checkbox" class="qz" checked /> Node.js ≥ 20 且 gh CLI 已完成登录</label>
+          <label class="quiz-item"><input type="checkbox" class="qz" checked /> 本机同时装有 ≥2 个不同模型 CLI（如 Codex + Claude/Copilot）</label>
+          <label class="quiz-item"><input type="checkbox" class="qz" /> 已启用跨模型防自审（写代码的模型不审自己的代码）</label>
+          <label class="quiz-item"><input type="checkbox" class="qz" /> 已清理 ~/.gemini/config 与 ~/.agents 下的同名重复 Skill</label>
+          <label class="quiz-item"><input type="checkbox" class="qz" /> 已配置无人值守定时巡检或本地零成本推理节点</label>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <span id="quiz-advice" style="font-size:13px;color:var(--muted);">当前自评：40/100 · 建议补齐角色路由中枢</span>
+          <strong id="quiz-score" style="font-size:20px;color:var(--accent);">40 分</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecosystem">
+    <h2>致谢与推荐 · Antigravity 热门 MIT 开源生态</h2>
+    <p class="sec-desc">站在优质 MIT 开源项目肩膀上构建高效开发流（均保留原作者完整署名与开源许可）：</p>
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <span class="badge">INK-Q · MIT License</span>
+          <h3><a href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener">INK-Q/agy-fast ↗</a></h3>
+          <p style="color:var(--muted);font-size:14px;">非侵入式 Antigravity MCP 加速插件，支持 CLI / Desktop / IDE，显著减少重复 LLM 交互轮次与 Token 配额消耗，不影响原生 Diff 体验。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="badge">WhiteBr1ck · MIT License</span>
+          <h3><a href="https://github.com/WhiteBr1ck/agy-powertools" target="_blank" rel="noopener">WhiteBr1ck/agy-powertools ↗</a></h3>
+          <p style="color:var(--muted);font-size:14px;">Antigravity 2.0 原生界面增强套件：提供中文界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控及本地用量面板。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>AI 一人公司 / 本地多 Agent 中枢部署方案</h2>
+    <p class="sec-desc">先用免费开源版做五维体检；如果你希望省去自己踩坑拼装多 Agent 路由、防自审门禁与自动化巡检的时间，可按需选择交付包：</p>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <span class="badge">MIT 开源永久免费</span>
+          <h3>开源五维体检 CLI</h3>
+          <div class="price">¥0 <span>/ 开源自检</span></div>
+          <ul class="clean">
+            <li>零安装 <code>npx</code> 五维只读体检</li>
+            <li>多 Agent 跨模型互审就绪度检测</li>
+            <li>本地推理端口（11434/1234/19002）探测</li>
+            <li>同名重复 Skill 冲突排查与脱敏导出</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="https://github.com/luchun19921229/agy-stack-starter" target="_blank" rel="noopener">查看开源仓库</a>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <span class="badge">主力推荐 · 零 1v1 售后负担</span>
+          <h3>纯自助一键安装包</h3>
+          <div class="price">¥199 <span>/ 一次性自助交付</span></div>
+          <ul class="clean">
+            <li>多 Agent 角色路由中枢（CEO/CTO/Reviewer/Copywriter 自动降级链）</li>
+            <li>跨模型独立互审门禁（自动排除作者引擎防自审）</li>
+            <li>一键安装脚本 + <code>doctor</code> 全链路自检</li>
+            <li>详细中文自助排障手册（纯自助交付，不含 1v1 人工调试）</li>
+          </ul>
+        </div>
+        <a class="btn" href="https://github.com/luchun19921229/agy-stack-starter/issues/new?template=purchase-self-serve.yml" target="_blank" rel="noopener">提交体检卡获取 ¥199 自助包</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">深度交付 · 按工作流定制</span>
+          <h3>1v1 远程定制搭建</h3>
+          <div class="price">¥699+ <span>/ 按定制范围报价</span></div>
+          <ul class="clean">
+            <li>包含 ¥199 自助包全部多 Agent 中枢能力</li>
+            <li>按你的 Mac/Linux 本机工具链 1v1 远程调通</li>
+            <li>可选接入 Notion 共享记忆中枢与定时自动化巡检</li>
+            <li>可选配置手机双端通知与远程任务控台</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="https://github.com/luchun19921229/agy-stack-starter/issues/new?template=custom-setup.yml" target="_blank" rel="noopener">预约 ¥699+ 远程定制评估</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Copyright © 2026 luchun19921229 · MIT License</span>
+    <span>统一咨询入口：<a href="https://github.com/luchun19921229/agy-stack-starter/issues/new/choose" target="_blank" rel="noopener">GitHub Issues 模板</a></span>
+  </footer>
+</div>
+
+<script>
+  const VIEWS = {
+    cli: `$ npx github:luchun19921229/agy-stack-starter
+
+Antigravity 五维本地 Agent 环境体检 v1.0.0 · 100/100（A · 实战就绪）
+[通过] [基础运行时] runtime.node — v22.14.0（要求 ≥ 20）
+[通过] [基础运行时] runtime.git — git PATH 中可用
+[通过] [GitHub 鉴权] runtime.gh_auth — gh 已安装且已通过登录校验
+[通过] [多 Agent 舰队] agents.fleet — 可用 4/7：codex, copilot, claude, gemini
+[通过] [跨模型互审能力] agents.cross_review — 已具备产研 + 独立互审双引擎基础
+[通过] [本地零成本推理] local.inference — 在线节点：oMLX(:19002)
+[通过] [Antigravity 配置中枢] agy.config — ~/.gemini/config · 可读（插件 6 ｜ 自动化 2）
+[通过] [Skill 去重健康度] agy.skill_conflicts — 无同名重复 Skill 冲突`,
+    md: `### Antigravity 五维环境体检报告（得分：**88/100** · B · 基本可用）
+
+| 状态 | 维度 | 检查项 | 诊断详情 |
+| :--- | :--- | :--- | :--- |
+| ✅ 通过 | 基础运行时 | \`runtime.node\` | v22.14.0（要求 ≥ 20） |
+| ✅ 通过 | 多 Agent 舰队 | \`agents.fleet\` | 可用 3/7：codex, copilot, claude |
+| ⚠️ 待改进 | Skill 去重健康度 | \`agy.skill_conflicts\` | 发现 2 个同名重复 Skill |
+
+> 由 \`npx github:luchun19921229/agy-stack-starter --markdown\` 生成（家目录已脱敏为 \`~\`）`,
+    json: `{
+  "version": "1.0.0",
+  "score": 100,
+  "grade": "A · 实战就绪",
+  "dimensions": 5,
+  "summary": {
+    "availableAgents": ["codex", "copilot", "claude", "gemini"],
+    "onlineLocalNodes": [{ "name": "oMLX", "port": 19002 }],
+    "duplicateSkillsCount": 0
+  }
+}`
+  };
+
+  const termView = document.getElementById('term-view');
+  termView.textContent = VIEWS.cli;
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      termView.textContent = VIEWS[btn.dataset.tab] || VIEWS.cli;
+    });
+  });
+
+  const copyBtn = document.getElementById('copy-btn');
+  copyBtn.addEventListener('click', async () => {
+    const text = document.getElementById('npx-cmd').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = '已复制 ✓';
+      setTimeout(() => { copyBtn.textContent = '复制命令'; }, 1800);
+    } catch {
+      copyBtn.textContent = '请手动复制';
+    }
+  });
+
+  const hoursSlider = document.getElementById('hours-slider');
+  const agentsSlider = document.getElementById('agents-slider');
+  function updateRoi() {
+    const h = Number(hoursSlider.value);
+    const a = Number(agentsSlider.value);
+    document.getElementById('hours-val').textContent = h + ' 小时/天';
+    document.getElementById('agents-val').textContent = a + ' 个引擎';
+    const turnSave = Math.min(38, 22 + a * 3);
+    const savedHours = Math.round(h * 22 * (0.14 + Math.min(a, 4) * 0.025));
+    document.getElementById('roi-turns').textContent = '~' + turnSave + '%';
+    document.getElementById('roi-hours').textContent = savedHours + ' 小时';
+  }
+  hoursSlider.addEventListener('input', updateRoi);
+  agentsSlider.addEventListener('input', updateRoi);
+  updateRoi();
+
+  const checkboxes = document.querySelectorAll('.qz');
+  function updateQuiz() {
+    let checked = 0;
+    checkboxes.forEach((c) => { if (c.checked) checked++; });
+    const score = checked * 20;
+    document.getElementById('quiz-score').textContent = score + ' 分';
+    const advice = score >= 80
+      ? '当前自评：' + score + '/100 · 基础极佳，适合开启定时巡检闭环'
+      : score >= 60
+        ? '当前自评：' + score + '/100 · 建议引入 ¥199 自助角色路由中枢'
+        : '当前自评：' + score + '/100 · 建议先跑免费 npx 体检定位环境缺口';
+    document.getElementById('quiz-advice').textContent = advice;
+  }
+  checkboxes.forEach((c) => c.addEventListener('change', updateQuiz));
+  updateQuiz();
+</script>
+</body>
+</html>
