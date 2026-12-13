@@ -66,3 +66,12 @@ npm test
 ## 开源许可
 
 Copyright © 2026 luchun19921229。本项目采用 [MIT License](LICENSE) 开源发布。
+
+<!-- AUTO-GUIDES-START -->
+## 开源避坑与选型专栏（自动持续更新）
+
+> 完整检索目录：[开源避坑专栏](https://luchun19921229.github.io/agy-stack-starter/guides/) ｜ [三大赛道专题对比矩阵](https://luchun19921229.github.io/agy-stack-starter/guides/topics.html) ｜ [RSS 订阅](https://luchun19921229.github.io/agy-stack-starter/feed.xml)
+
+- [erkamyaman/rust-anything · 免费中文排查与选型清单](https://luchun19921229.github.io/agy-stack-starter/guides/erkamyaman-rust-anything.html)（MIT · 16465★）
+- [wasp-lang/open-saas · 免费中文排查与选型清单](https://luchun19921229.github.io/agy-stack-starter/guides/wasp-lang-open-saas.html)（MIT · 16583★）
+<!-- AUTO-GUIDES-END -->

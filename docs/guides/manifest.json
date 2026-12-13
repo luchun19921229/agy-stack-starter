@@ -1,5 +1,20 @@
 [
   {
+    "slug": "erkamyaman-rust-anything",
+    "fullName": "erkamyaman/rust-anything",
+    "repoUrl": "https://github.com/erkamyaman/rust-anything",
+    "stars": 16465,
+    "license": "MIT",
+    "painSignals": {
+      "deployPain": 0,
+      "enterprisePain": 0,
+      "cnPain": 0,
+      "totalPain": 0
+    },
+    "alignedLine": "Line 1 · RuleRadar 出海合规 / B2B 微 SaaS",
+    "stamp": "20261213-2256"
+  },
+  {
     "slug": "wasp-lang-open-saas",
     "fullName": "wasp-lang/open-saas",
     "repoUrl": "https://github.com/wasp-lang/open-saas",

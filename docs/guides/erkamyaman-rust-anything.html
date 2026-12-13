@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>erkamyaman/rust-anything · 免费中文上线排查清单与工作流选型自评</title>
+  <style>
+    :root{--bg:#07110e;--card:#0f201b;--border:#1e3d33;--ink:#e6f4ee;--muted:#97b5a6;--accent:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:32px 20px}
+    .wrap{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+    h1{margin:0 0 10px;font-size:26px} h2{margin:22px 0 10px;font-size:19px}
+    a{color:#5eead4;text-decoration:none} a:hover{text-decoration:underline}
+    .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+    .pills{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .pill{background:#153429;color:#86efac;padding:5px 11px;border-radius:999px;font-size:13px;border:1px solid #245745}
+    .box{background:#091512;border:1px solid #22463a;border-radius:10px;padding:18px;margin-top:16px}
+    .item{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}
+    .item input{accent-color:var(--accent);width:16px;height:16px}
+    .btn{display:inline-block;background:var(--accent);color:#04130b;font-weight:700;padding:9px 16px;border-radius:8px;margin-top:12px}
+    code{background:#050c09;padding:3px 7px;border-radius:6px;color:#86efac}
+    footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>erkamyaman/rust-anything · 开源落地痛点观察与上线前自查清单</h1>
+  <p class="sub">本页面以该热门开源项目作为工作流选型引子（未引用未经证实的 Issue 痛点条数，也不宣称其零问题），供开发者做上线前五维环境自查。</p>
+  <div class="pills">
+    <span class="pill">开源协议：MIT</span>
+    <span class="pill">GitHub 热度：16465★</span>
+    <span class="pill">定位：上线前五维工作流自检清单</span>
+  </div>
+
+  <h2>交互式上线前五步自评工具</h2>
+  <div class="box" id="checklist">
+    <label class="item"><input type="checkbox" value="20" /> 1. 已盘点本地 Node / GitHub CLI 鉴权与基础依赖版本</label>
+    <label class="item"><input type="checkbox" value="20" /> 2. 已明确多角色分工（方案撰写、代码实现与独立审查分离）</label>
+    <label class="item"><input type="checkbox" value="20" /> 3. 已配置跨模型故障降级链路，避免单一接口限流阻塞</label>
+    <label class="item"><input type="checkbox" value="20" /> 4. 已隔离敏感凭据与本地真实家目录路径，无硬编码密钥</label>
+    <label class="item"><input type="checkbox" value="20" /> 5. 已评估自身维护预期，区分纯自助工具与远程定制需求</label>
+    <p id="score-out" style="margin:12px 0 0;color:#86efac;font-weight:600;">当前自评准备度：0 / 100 分（勾选上方清单实时计算）</p>
+  </div>
+
+  <h2>我方独立工具链与服务（非上游关联）</h2>
+  <div class="box">
+    <p style="margin:0 0 8px;">先用免费开源 CLI 一行命令只读体检你的本地多 Agent 环境：</p>
+    <code>npx github:luchun19921229/agy-stack-starter</code>
+    <p style="margin:12px 0 6px;"><strong>我方实际可交付产品与透明定价：</strong>RuleRadar 30天破冰体验卡 ¥19.9/首月 ｜ 个人专业版 ¥399/年 ｜ 白标服务商版 ¥1,299/年</p>
+    <a class="btn" href="https://github.com/luchun19921229/agy-stack-starter/issues/new/choose" target="_blank" rel="noopener">提交环境体检单 / 服务咨询 ↗</a>
+    <span style="margin-left:12px;font-size:13.5px;"><a href="https://luchun19921229.github.io/agy-stack-starter/" target="_blank" rel="noopener">返回 agy-stack-starter 首页 ↗</a></span>
+  </div>
+
+  <footer>
+    开源署名与边界声明：<strong>erkamyaman/rust-anything</strong> 由其上游原作者/组织维护，采用 <strong>MIT</strong> 许可证（<a href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener">查看上游仓库 ↗</a>）。本页面由我方独立生成，与上游项目官方无关联，且不提供针对该上游项目的代部署、鉴权、Webhook、本土化定制或代运营服务。
+  </footer>
+</div>
+<script>
+  const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+  const out = document.getElementById('score-out');
+  boxes.forEach((b) => b.addEventListener('change', () => {
+    const score = boxes.reduce((s, el) => s + (el.checked ? Number(el.value) : 0), 0);
+    const tip = score >= 80 ? '准备充分，可直接结合免费 CLI 校验落地' : score >= 40 ? '建议先跑一次 npx 免费五维体检定位缺口' : '建议先完成基础环境体检与角色边界梳理';
+    out.textContent = '当前自评准备度：' + score + ' / 100 分 —— ' + tip;
+  }));
+</script>
+</body>
+</html>
