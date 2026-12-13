@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>agy-stack-starter · 开源避坑与选型专栏</title>
+    <link>https://luchun19921229.github.io/agy-stack-starter/guides/</link>
+    <description>GitHub 热门开源项目中文排查清单、痛点分析与多 Agent 提效工具</description>
+    <item>
+      <title>wasp-lang/open-saas · 免费中文排查与选型清单</title>
+      <link>https://luchun19921229.github.io/agy-stack-starter/guides/wasp-lang-open-saas.html</link>
+      <guid>https://luchun19921229.github.io/agy-stack-starter/guides/wasp-lang-open-saas.html</guid>
+      <description>公开 Issue 痛点统计：部署 0 / 企业鉴权与 API 0 / 中文 0</description>
+    </item>
+  </channel>
+</rss>

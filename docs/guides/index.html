@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="每日自动更新的热门开源项目中文排查清单与上线选型指南，附零安装 npx 多 Agent 环境体检 CLI。" />
+  <title>开源避坑与选型专栏 · agy-stack-starter</title>
+  <link rel="alternate" type="application/rss+xml" title="agy-stack-starter 开源避坑专栏" href="../feed.xml" />
+  <style>
+    :root{--bg:#07110e;--card:#10241e;--border:#1d3b31;--ink:#ecf7f1;--muted:#97b5a6;--accent:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 20% 0%,#113026 0%,var(--bg) 55%);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+    a{color:#5eead4;text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 56px}
+    header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:26px;flex-wrap:wrap;gap:12px}
+    h1{margin:0 0 8px;font-size:30px}
+    .sub{color:var(--muted);margin:0 0 18px}
+    .search{width:100%;max-width:420px;padding:10px 14px;border-radius:10px;border:1px solid #285444;background:#050c09;color:var(--ink);font-size:14px;margin-bottom:22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+    .badge{background:#14382c;color:#86efac;border:1px solid #235c47;padding:2px 8px;border-radius:999px}
+    h3{margin:0 0 10px;font-size:17px;line-height:1.35}
+    .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .pill{background:#091713;border:1px solid #22463a;color:#a7f3d0;padding:2px 8px;border-radius:6px;font-size:12px}
+    .note{margin:0;font-size:12.5px;color:var(--muted)}
+    .cta{margin-top:34px;background:#0b1c17;border:1px solid #265343;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .btn{background:var(--accent);color:#04130b;font-weight:700;padding:9px 16px;border-radius:8px;display:inline-block}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <strong><a href="../">← 返回 agy-stack-starter 首页</a></strong>
+    <div><a href="../feed.xml">RSS 订阅</a> ｜ <a href="https://github.com/luchun19921229/agy-stack-starter/issues/new/choose" target="_blank" rel="noopener">服务咨询</a></div>
+  </header>
+  <h1>热门开源项目 · 免费中文避坑与选型专栏</h1>
+  <p class="sub">由 GitHub 开源痛点雷达每 6 小时自动抓取真实公开 Issue、经跨模型独立审查后持续更新（所有指南均保留原作者署名与开源协议）。</p>
+  <input id="q" class="search" type="search" placeholder="按项目名或关键字筛选（例如：saas / agent / mcp）..." />
+  <div class="grid" id="grid"><article class="card" data-search="wasp-lang/open-saas line 2 · ai 一人公司 / 多 agent 中枢 wasp-lang-open-saas">
+        <div class="meta"><span class="badge">MIT · 16583★</span><span class="date">20261213-1514</span></div>
+        <h3><a href="./wasp-lang-open-saas.html">wasp-lang/open-saas · 中文排查与选型清单 ↗</a></h3>
+        <div class="pills">
+          <span class="pill">部署痛点 0</span>
+          <span class="pill">企业/API 0</span>
+          <span class="pill">中文/i18n 0</span>
+        </div>
+        <p class="note">上游仓库：<a href="https://github.com/wasp-lang/open-saas" target="_blank" rel="noopener">wasp-lang/open-saas</a>（保留原作者署名，非官方关联）</p>
+      </article></div>
+  <div class="cta">
+    <div>
+      <strong>想先测一下自己电脑的多 Agent 开发环境健康度？</strong><br />
+      <span class="sub">终端一行零安装：<code>npx github:luchun19921229/agy-stack-starter</code>（MIT 开源免费）</span>
+    </div>
+    <a class="btn" href="../#pricing">查看 ¥199 自助中枢 / ¥699+ 远程定制</a>
+  </div>
+</div>
+<script>
+  const input = document.getElementById('q');
+  const cards = [...document.querySelectorAll('#grid .card')];
+  input?.addEventListener('input', () => {
+    const val = input.value.trim().toLowerCase();
+    cards.forEach((c) => { c.style.display = !val || c.dataset.search.includes(val) ? '' : 'none'; });
+  });
+</script>
+</body>
+</html>

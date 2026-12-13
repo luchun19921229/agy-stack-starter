@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "wasp-lang-open-saas",
+    "fullName": "wasp-lang/open-saas",
+    "repoUrl": "https://github.com/wasp-lang/open-saas",
+    "stars": 16583,
+    "license": "MIT",
+    "painSignals": {
+      "deployPain": 0,
+      "enterprisePain": 0,
+      "cnPain": 0,
+      "totalPain": 0
+    },
+    "alignedLine": "Line 2 · AI 一人公司 / 多 Agent 中枢",
+    "stamp": "20261213-1514"
+  }
+]
